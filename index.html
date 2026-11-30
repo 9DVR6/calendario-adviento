@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestro Adviento Navideño</title>
+  <style>
+    :root {
+      --bg-top: #0b1d26;
+      --bg-bottom: #180c12;
+      --wood: #5c2b1d;
+      --wood-dark: #3e1b11;
+      --gold: #f5c76b;
+      --crimson: #c82838;
+      --pine: #1e5631;
+      --snow: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #1d3b4a, var(--bg-top) 45%, var(--bg-bottom));
+      color: var(--snow);
+      overflow-x: hidden;
+      padding: 28px 16px 70px;
+      position: relative;
+    }
+
+    /* Copos de nieve decorativos */
+    .snowflakes {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .flake {
+      position: absolute;
+      top: -12px;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 1rem;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    /* Guirnalda de luces */
+    .lights {
+      max-width: 960px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-around;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .bulb {
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 45% 45%;
+      animation: glow 1.8s infinite alternate;
+      position: relative;
+    }
+
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 3px;
+      width: 6px;
+      height: 5px;
+      background: #2b2f36;
+      border-radius: 2px;
+    }
+
+    .bulb:nth-child(4n+1) { background: #ff5964; box-shadow: 0 0 12px #ff5964; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 12px #ffd166; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #06d6a0; box-shadow: 0 0 12px #06d6a0; animation-delay: 0.8s; }
+    .bulb:nth-child(4n)   { background: #72efdd; box-shadow: 0 0 12px #72efdd; animation-delay: 1.2s; }
+
+    @keyframes glow {
+      from { opacity: 0.45; transform: scale(0.95); }
+      to   { opacity: 1;    transform: scale(1.08); }
+    }
+
+    header {
+      max-width: 900px;
+      margin: 0 auto 26px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+      color: var(--gold);
+      text-shadow: 0 2px 14px rgba(245, 199, 107, 0.35);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .locked-screen {
+      max-width: 460px;
+      margin: 40px auto;
+      background: rgba(20, 28, 38, 0.9);
+      border: 1px solid rgba(245, 199, 107, 0.35);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .locked-screen h2 {
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-size: 1.35rem;
+    }
+
+    .locked-screen p {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.94rem;
+    }
+
+    /* Cuadrícula de 24 puertas */
+    .grid {
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .door {
+      aspect-ratio: 1 / 1.05;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(160deg, var(--wood), var(--wood-dark));
+      color: var(--snow);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      box-shadow: inset 0 0 0 3px rgba(200, 40, 56, 0.55), 0 10px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    /* Pomo dorado */
+    .door::after {
+      content: "";
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 6px rgba(245, 199, 107, 0.8);
+    }
+
+    .door:hover:not(.locked) {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: inset 0 0 0 3px rgba(245, 199, 107, 0.85), 0 14px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .door.opened {
+      background: linear-gradient(160deg, #214e34, #143321);
+      border-color: #86efac;
+      box-shadow: inset 0 0 0 3px rgba(245, 199, 107, 0.4), 0 8px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .door.locked {
+      background: linear-gradient(160deg, #27303f, #181e29);
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: none;
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    .door .day-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .door.locked .day-num {
+      color: #94a3b8;
+      text-shadow: none;
+    }
+
+    .door .tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #fde68a;
+    }
+
+    .door.opened .tag {
+      color: #86efac;
+    }
+
+    .door.locked .tag {
+      color: #94a3b8;
+    }
+
+    /* Ventana modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.76);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      background: linear-gradient(180deg, #1b2836, #141c26);
+      border: 2px solid rgba(245, 199, 107, 0.65);
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      padding: 22px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      animation: popIn 0.22s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-header h2 {
+      font-size: 1.25rem;
+      color: var(--gold);
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: var(--snow);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .close-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(200, 40, 56, 0.25);
+      border: 1px solid rgba(255, 138, 150, 0.45);
+      color: #ffadb5;
+      margin-bottom: 14px;
+    }
+
+    .modal p {
+      line-height: 1.6;
+      margin-bottom: 14px;
+      color: #f1f5f9;
+    }
+
+    .modal img {
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      display: block;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .modal audio {
+      width: 100%;
+      margin-bottom: 14px;
+    }
+
+    .voucher {
+      border: 2px dashed var(--gold);
+      background: rgba(245, 199, 107, 0.1);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .voucher strong {
+      display: block;
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .footer-info {
+      max-width: 920px;
+      margin: 28px auto 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="snowflakes" id="snowflakes" aria-hidden="true"></div>
+
+  <div class="lights" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <header>
+    <h1>🎄 Nuestro Calendario de Adviento</h1>
+    <p>Del 1 al 24 de diciembre — toca tu puerta de hoy</p>
+  </header>
+
+  <div class="locked-screen" id="lockedScreen" style="display:none;">
+    <h2>🔒 Enlace incompleto o clave incorrecta</h2>
+    <p id="lockedReason">Abre el enlace completo con tu clave al final (por ejemplo <code>#tu-clave</code>).</p>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Día</h2>
+        <button class="close-btn" id="closeModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="footer-info" id="footerInfo"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURACIÓN
+    // =========================================================================
+    const ANO_OBJETIVO = 2026;
+    const MES_OBJETIVO = 11; // 11 = diciembre (0 = enero)
+    const MODO_PRUEBA = false; // Pon true solo para probar todas las puertas antes de tiempo
+
+    // Aquí va el bloque cifrado generado con tu clave secreta (nunca pongas la clave aquí).
+    // Si está vacío, se mostrará el aviso de enlace incompleto hasta que pegues el payload cifrado.
+    const PAYLOAD_CIFRADO = "";
+
+    // =========================================================================
+    // 2. GENERADOR LOCAL (úsalo solo en tu máquina para cifrar tus 24 días)
+    // =========================================================================
+    /*
+    async function cifrarDatos(password, objetoRegalos) {
+      const enc = new TextEncoder();
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(password),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+
+      const key = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256" },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt"]
+      );
+
+      const cipherBuffer = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv },
+        key,
+        enc.encode(JSON.stringify(objetoRegalos))
+      );
+
+      const toB64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+      return `${toB64(salt)}.${toB64(iv)}.${toB64(cipherBuffer)}`;
+    }
+
+    // Ejemplo de uso en consola del navegador:
+    cifrarDatos("TU_CLAVE_SECRETA", {
+      1: {
+        tipo: "recuerdo",
+        titulo: "¡Empieza diciembre!",
+        texto: "Primera puerta abierta. Aquí va un mensaje especial para hoy."
+      },
+      2: {
+        tipo: "vale",
+        titulo: "Vale por un planazo",
+        vale: "Vale por una cena o plan donde tú decidas, sin que tengas que organizar nada.",
+        texto: "Canjeable cuando tú quieras."
+      }
+    }).then(console.log);
+    */
+
+    // =========================================================================
+    // 3. DESCIFRADO CON CLAVE EN EL FRAGMENTO DEL ENLACE (#clave)
+    // =========================================================================
+    async function descifrarDatos(password, payload) {
+      const partes = payload.split(".");
+      if (partes.length !== 3) throw new Error("Formato inválido");
+
+      const fromB64 = (str) => Uint8Array.from(atob(str), (c) => c.charCodeAt(0));
+      const salt = fromB64(partes[0]);
+      const iv = fromB64(partes[1]);
+      const data = fromB64(partes[2]);
+
+      const enc = new TextEncoder();
+      const dec = new TextDecoder();
+
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(password),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+
+      const key = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256" },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+
+      const plainBuffer = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv },
+        key,
+        data
+      );
+
+      return JSON.parse(dec.decode(plainBuffer));
+    }
+
+    function obtenerDiaDesbloqueado() {
+      if (MODO_PRUEBA) return 24;
+      const ahora = new Date();
+      if (ahora.getFullYear() > ANO_OBJETIVO) return 24;
+      if (ahora.getFullYear() < ANO_OBJETIVO) return 0;
+      if (ahora.getMonth() > MES_OBJETIVO) return 24;
+      if (ahora.getMonth() < MES_OBJETIVO) return 0;
+      return Math.min(ahora.getDate(), 24);
+    }
+
+    // Decoración: nieve suave
+    const snowContainer = document.getElementById("snowflakes");
+    for (let i = 0; i < 24; i++) {
+      const flake = document.createElement("div");
+      flake.className = "flake";
+      flake.textContent = i % 2 === 0 ? "❄" : "•";
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.animationDuration = `${7 + Math.random() * 8}s`;
+      flake.style.animationDelay = `${Math.random() * 6}s`;
+      flake.style.fontSize = `${0.75 + Math.random() * 0.75}rem`;
+      snowContainer.appendChild(flake);
+    }
+
+    const grid = document.getElementById("grid");
+    const lockedScreen = document.getElementById("lockedScreen");
+    const lockedReason = document.getElementById("lockedReason");
+    const footerInfo = document.getElementById("footerInfo");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeModal = document.getElementById("closeModal");
+
+    let regalos = {};
+    const maxDia = obtenerDiaDesbloqueado();
+    const storageKey = `adviento_navidad_${ANO_OBJETIVO}_${MES_OBJETIVO}`;
+    const abiertos = new Set(JSON.parse(localStorage.getItem(storageKey) || "[]"));
+
+    function mostrarBloqueo(mensaje) {
+      grid.style.display = "none";
+      lockedScreen.style.display = "block";
+      lockedReason.innerHTML = mensaje;
+    }
+
+    function renderPuertas() {
+      grid.innerHTML = "";
+      for (let dia = 1; dia <= 24; dia++) {
+        const bloqueada = dia > maxDia;
+        const abierta = abiertos.has(dia);
+
+        const btn = document.createElement("button");
+        btn.className = `door ${bloqueada ? "locked" : ""} ${abierta ? "opened" : ""}`;
+        btn.disabled = bloqueada;
+
+        const estadoTexto = bloqueada
+          ? "❄ Aún no"
+          : (abierta ? "★ Abierta" : "🎁 Abrir");
+
+        btn.innerHTML = `
+          <span class="day-num">${dia}</span>
+          <span class="tag">${estadoTexto}</span>
+        `;
+
+        if (!bloqueada) {
+          btn.addEventListener("click", () => abrirPuerta(dia));
+        }
+
+        grid.appendChild(btn);
+      }
+
+      footerInfo.textContent = maxDia === 0
+        ? "Las puertas de diciembre se abren a partir del día 1."
+        : `Disponible hasta el día ${maxDia} de diciembre.`;
+    }
+
+    function abrirPuerta(dia) {
+      abiertos.add(dia);
+      localStorage.setItem(storageKey, JSON.stringify([...abiertos]));
+      renderPuertas();
+
+      const item = regalos[dia] || {
+        tipo: "recuerdo",
+        titulo: `Detalle del día ${dia}`,
+        texto: "Aún no hay contenido guardado para este día."
+      };
+
+      const badges = {
+        recuerdo: "✨ Recuerdo",
+        foto: "📸 Foto",
+        audio: "🎙️ Nota de voz",
+        vale: "🎟️ Vale especial"
+      };
+
+      modalTitle.textContent = `Día ${dia} · ${item.titulo}`;
+      let html = `<span class="badge">${badges[item.tipo] || "🎁 Sorpresa"}</span>`;
+
+      if (item.imagen) {
+        html += `<img src="${item.imagen}" alt="${item.titulo}" />`;
+      }
+      if (item.audio) {
+        html += `<audio controls preload="none" src="${item.audio}"></audio>`;
+      }
+      if (item.vale) {
+        html += `<div class="voucher"><strong>Vale canjeable</strong><span>${item.vale}</span></div>`;
+      }
+      if (item.texto) {
+        html += `<p>${item.texto}</p>`;
+      }
+
+      modalBody.innerHTML = html;
+      modalBackdrop.classList.add("show");
+    }
+
+    function cerrarModal() {
+      modalBackdrop.classList.remove("show");
+      const audio = modalBody.querySelector("audio");
+      if (audio) audio.pause();
+    }
+
+    closeModal.addEventListener("click", cerrarModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) cerrarModal();
+    });
+
+    (async function init() {
+      const claveEnlace = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+
+      if (!PAYLOAD_CIFRADO) {
+        mostrarBloqueo("Aún no se ha configurado el contenido cifrado en la página.");
+        return;
+      }
+
+      if (!claveEnlace) {
+        mostrarBloqueo("Falta la clave al final del enlace (<code>#tu-clave</code>). Asegúrate de usar el enlace completo.");
+        return;
+      }
+
+      try {
+        regalos = await descifrarDatos(claveEnlace, PAYLOAD_CIFRADO);
+        renderPuertas();
+      } catch (e) {
+        mostrarBloqueo("La clave del enlace no coincide o el enlace está incompleto.");
+      }
+    })();
+  </script>
+</body>
+</html>
